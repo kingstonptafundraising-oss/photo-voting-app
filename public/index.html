@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Voting App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-car"></i> Trunk or Treat Voting</h1>
+            <p>Vote for your favorite decorated trunks! (Password required to upload)</p>
+            <div class="admin-login-btn" id="adminLoginBtn" style="display: none;">
+                <button onclick="app.showAdminLogin()">
+                    <i class="fas fa-cog"></i> Admin Login
+                </button>
+            </div>
+        </header>
+
+        <!-- Admin Login Section -->
+        <div class="admin-login-section" id="adminLoginSection" style="display: none;">
+            <div class="login-form">
+                <h3><i class="fas fa-shield-alt"></i> Admin Access</h3>
+                <p>Enter admin password to view voting results</p>
+                <form id="adminLoginForm">
+                    <input type="password" id="adminPasswordInput" placeholder="Enter admin password" required>
+                    <button type="submit">Admin Login</button>
+                </form>
+                <button type="button" onclick="app.hideAdminLogin()" class="cancel-btn">Cancel</button>
+                <div class="login-message" id="adminLoginMessage"></div>
+            </div>
+        </div>
+
+        <!-- Login Section -->
+        <div class="login-section" id="loginSection">
+            <div class="login-form">
+                <h3><i class="fas fa-lock"></i> Upload Access</h3>
+                <p>Enter password to upload photos</p>
+                <form id="loginForm">
+                    <input type="password" id="passwordInput" placeholder="Enter password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <div class="login-message" id="loginMessage"></div>
+            </div>
+        </div>
+
+        <!-- Upload Section (Hidden until logged in) -->
+        <div class="upload-section" id="uploadSection" style="display: none;">
+            <div class="upload-header">
+                <h3><i class="fas fa-cloud-upload-alt"></i> Upload Photos</h3>
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Tap to upload a photo</p>
+                <input type="file" id="photoInput" accept="image/*" capture="environment">
+            </div>
+            <div class="upload-progress" id="uploadProgress" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p>Uploading...</p>
+            </div>
+        </div>
+
+        <div class="photos-section">
+            <h2>Decorated Trunks</h2>
+            <div class="voting-categories" id="votingCategories">
+                <!-- Categories will be loaded here -->
+            </div>
+            <div class="photos-grid" id="photosGrid">
+                <!-- Photos will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
